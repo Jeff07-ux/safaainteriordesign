@@ -65,12 +65,12 @@ export const Header: React.FC<HeaderProps> = ({
       <header
         className={
           isOverlay
-            ? `fixed inset-x-0 top-0 z-30 border-b backdrop-blur-sm transition-colors duration-300 ${
+            ? `fixed inset-x-0 top-0 z-30 border-b transition-colors duration-300 ${
                 isScrolled
                   ? 'border-[#D8CCBE]/70 bg-[#F3EAE0]/95 shadow-sm'
                   : 'border-transparent bg-transparent'
               }`
-            : 'sticky top-0 z-30 border-b border-[#D8CCBE]/70 bg-[#F3EAE0]/95 backdrop-blur-sm transition-colors duration-300'
+            : 'sticky top-0 z-30 border-b border-[#D8CCBE]/70 bg-[#F3EAE0]/95 transition-colors duration-300'
         }
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-8 px-6 py-3 sm:px-10 lg:px-16 lg:py-4">
