@@ -87,29 +87,26 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           </div>
         </EditorialReveal>
 
-        {/* Architectural Gallery Grid respecting natural image orientation */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* Compact gallery grid for browsing project photography */}
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {project.gallery.map((img, idx) => {
-            const isFullWidth = !img.isPortrait && (idx === 0 || idx % 3 === 0);
             return (
               <EditorialReveal
                 key={img.src}
                 delay={Math.min(idx * 0.03, 0.18)}
-                className={isFullWidth ? 'md:col-span-2' : 'md:col-span-1'}
+                className="md:col-span-1"
               >
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className="group block w-full overflow-hidden rounded-[10px] bg-[#EDE2D5] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
+                  className="group block w-full cursor-zoom-in overflow-hidden rounded-[10px] bg-[#EDE2D5] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
                   aria-label={`View larger image ${idx + 1} of ${project.title}`}
                 >
                   <div
                     className={`w-full overflow-hidden ${
                       img.isPortrait
-                        ? 'aspect-[3/4]'
-                        : isFullWidth
-                        ? 'aspect-[16/10]'
-                        : 'aspect-[3/2]'
+                        ? 'aspect-[4/5]'
+                        : 'aspect-[4/3]'
                     }`}
                   >
                     <img
