@@ -89,37 +89,32 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
 
         {/* Compact gallery grid for browsing project photography */}
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {project.gallery.map((img, idx) => {
-            return (
-              <EditorialReveal
-                key={img.src}
-                delay={Math.min(idx * 0.03, 0.18)}
-                className="md:col-span-1"
+          {project.gallery.map((img, idx) => (
+            <div key={img.src}>
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(idx)}
+                className="group block w-full cursor-zoom-in overflow-hidden rounded-[10px] bg-[#EDE2D5] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
+                aria-label={`View larger image ${idx + 1} of ${project.title}`}
               >
-                <button
-                  type="button"
-                  onClick={() => setLightboxIndex(idx)}
-                  className="group block w-full cursor-zoom-in overflow-hidden rounded-[10px] bg-[#EDE2D5] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
-                  aria-label={`View larger image ${idx + 1} of ${project.title}`}
+                <div
+                  className={`w-full overflow-hidden ${
+                    img.isPortrait
+                      ? 'aspect-[4/5]'
+                      : 'aspect-[4/3]'
+                  }`}
                 >
-                  <div
-                    className={`w-full overflow-hidden ${
-                      img.isPortrait
-                        ? 'aspect-[4/5]'
-                        : 'aspect-[4/3]'
-                    }`}
-                  >
-                    <img
-                      src={img.src}
-                      alt={img.alt}
-                      loading={idx < 3 ? 'eager' : 'lazy'}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                    />
-                  </div>
-                </button>
-              </EditorialReveal>
-            );
-          })}
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    loading={idx < 3 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  />
+                </div>
+              </button>
+            </div>
+          ))}
         </div>
 
         {/* Previous / Next Project Navigation */}
