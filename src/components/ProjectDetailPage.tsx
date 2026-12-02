@@ -56,7 +56,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         variant="solid"
       />
 
-      <main className="mx-auto max-w-[1440px] px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+      <main className="mx-auto max-w-[1440px] px-6 pt-6 pb-12 sm:px-10 sm:pt-8 sm:pb-16 lg:px-16 lg:pt-10 lg:pb-20">
         <div className="mb-8">
           <a
             href="#/work"
