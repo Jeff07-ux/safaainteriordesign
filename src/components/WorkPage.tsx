@@ -71,46 +71,45 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
 
         <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project, index) => (
-            <EditorialReveal key={project.slug} delay={Math.min(index * 0.04, 0.24)}>
-              <a
-                href={`#/work/${project.slug}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(`/work/${project.slug}`);
-                }}
-                className="group relative block aspect-[1/0.88] w-full overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <img
-                  src={project.workThumbnail}
-                  alt={project.title}
-                  loading={index < 6 ? 'eager' : 'lazy'}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
+            <a
+              key={project.slug}
+              href={`#/work/${project.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(`/work/${project.slug}`);
+              }}
+              className="group relative block aspect-[1/0.88] w-full overflow-hidden rounded-[10px] bg-[#EDE2D5] transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <img
+                src={project.workThumbnail}
+                alt={project.title}
+                loading={index < 6 ? 'eager' : 'lazy'}
+                className="h-full w-full object-cover"
+              />
 
-                <div
-                  className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
-                  aria-hidden="true"
-                />
+              <div
+                className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
+                aria-hidden="true"
+              />
 
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
-                  <div>
-                    <p className="text-[11px] font-normal tracking-[0.12em] uppercase text-white/75 mb-1">
-                      {project.location}
-                    </p>
-                    <h2 className="text-[16px] sm:text-[17px] font-normal leading-snug tracking-[-0.01em] text-white">
-                      {project.title}
-                    </h2>
-                  </div>
-
-                  <span
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  >
-                    <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.75]" />
-                  </span>
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
+                <div>
+                  <p className="text-[11px] font-normal tracking-[0.12em] uppercase text-white/75 mb-1">
+                    {project.location}
+                  </p>
+                  <h2 className="text-[16px] sm:text-[17px] font-normal leading-snug tracking-[-0.01em] text-white">
+                    {project.title}
+                  </h2>
                 </div>
-              </a>
-            </EditorialReveal>
+
+                <span
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                >
+                  <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.75]" />
+                </span>
+              </div>
+            </a>
           ))}
         </div>
 

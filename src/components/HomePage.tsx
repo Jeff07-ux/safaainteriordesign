@@ -45,7 +45,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
         <div className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-end px-6 pb-12 sm:px-10 sm:pb-16 lg:px-16 lg:pb-20">
           <div className="flex items-end justify-between gap-8">
-            <div className="max-w-[720px]">
+            <EditorialReveal className="max-w-[720px]" delay={0.08}>
               <h1
                 className="text-[68px] sm:text-[104px] lg:text-[132px] font-light uppercase leading-[0.92] tracking-[0.05em] text-white"
                 style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
@@ -67,7 +67,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <ArrowRight className="h-4 w-4 text-accent transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                 </a>
               </div>
-            </div>
+            </EditorialReveal>
 
             {/* Subtle scroll indicator in bottom-right corner */}
             <a
@@ -88,7 +88,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         className="bg-[#F3EAE0] py-20 sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
-          <EditorialReveal>
+          <div>
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 items-start">
               {/* Large featured interior photograph on the left */}
               <div className="lg:col-span-8">
@@ -98,20 +98,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     e.preventDefault();
                     onNavigate(`/work/${featuredProject.slug}`);
                   }}
-                  className="group block overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="group block overflow-hidden rounded-[10px] bg-[#EDE2D5] transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <div className="aspect-[16/10.5] w-full overflow-hidden">
                     <img
                       src={HOME_ASSETS.featuredMainImage}
                       alt={HOME_ASSETS.featuredMainAlt}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                      className="h-full w-full object-cover"
                     />
                   </div>
                 </a>
               </div>
 
               {/* Asymmetric text block on the right */}
-              <div className="lg:col-span-4 lg:pt-8">
+              <EditorialReveal className="lg:col-span-4 lg:pt-8">
                 <SectionLabel label="SELECTED PROJECTS" />
 
                 <h2 className="mt-5 text-[28px] sm:text-[34px] lg:text-[36px] font-light leading-[1.18] tracking-[-0.02em] text-[#171512]">
@@ -135,7 +135,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     <ArrowRight className="h-3.5 w-3.5 stroke-[1.5] transition-transform duration-300 group-hover:translate-x-1" />
                   </a>
                 </div>
-              </div>
+              </EditorialReveal>
             </div>
 
             {/* Two smaller supporting architectural photographs below */}
@@ -146,14 +146,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   e.preventDefault();
                   onNavigate(`/work/${featuredProject.slug}`);
                 }}
-                className="group block overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="group block overflow-hidden rounded-[10px] bg-[#EDE2D5] transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden">
                   <img
                     src={HOME_ASSETS.featuredSupportingLeft}
                     alt={HOME_ASSETS.featuredSupportingLeftAlt}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    className="h-full w-full object-cover"
                   />
                 </div>
               </a>
@@ -164,19 +164,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   e.preventDefault();
                   onNavigate(`/work/${featuredProject.slug}`);
                 }}
-                className="group block overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="group block overflow-hidden rounded-[10px] bg-[#EDE2D5] transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden">
                   <img
                     src={HOME_ASSETS.featuredSupportingRight}
                     alt={HOME_ASSETS.featuredSupportingRightAlt}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    className="h-full w-full object-cover"
                   />
                 </div>
               </a>
             </div>
-          </EditorialReveal>
+          </div>
         </div>
       </section>
 
@@ -201,42 +201,41 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </EditorialReveal>
 
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {curatedCollection.map((project, index) => (
-              <EditorialReveal key={project.slug} delay={index * 0.05}>
-                <a
-                  href={`#/work/${project.slug}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(`/work/${project.slug}`);
-                  }}
-                  className="group relative block aspect-[1/0.92] w-full overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <img
-                    src={project.thumbnail}
-                    alt={project.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
+            {curatedCollection.map((project) => (
+              <a
+                key={project.slug}
+                href={`#/work/${project.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/work/${project.slug}`);
+                }}
+                className="group relative block aspect-[1/0.92] w-full overflow-hidden rounded-[10px] bg-[#EDE2D5] transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <img
+                  src={project.thumbnail}
+                  alt={project.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
 
-                  <div
-                    className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
+                <div
+                  className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
+                  aria-hidden="true"
+                />
+
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
+                  <h3 className="text-[16px] sm:text-[17px] font-normal leading-snug tracking-[-0.01em] text-white">
+                    {project.title}
+                  </h3>
+
+                  <span
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
-                  />
-
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
-                    <h3 className="text-[16px] sm:text-[17px] font-normal leading-snug tracking-[-0.01em] text-white">
-                      {project.title}
-                    </h3>
-
-                    <span
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    >
-                      <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.75]" />
-                    </span>
-                  </div>
-                </a>
-              </EditorialReveal>
+                  >
+                    <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.75]" />
+                  </span>
+                </div>
+              </a>
             ))}
           </div>
 
