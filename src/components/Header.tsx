@@ -21,10 +21,21 @@ export const Header: React.FC<HeaderProps> = ({
   variant = 'solid',
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isOverlay = variant === 'overlay';
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     setMobileOpen(false);
   }, [currentPath]);
+
+  useEffect(() => {
+    if (!isOverlay) return;
+
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isOverlay]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -35,7 +46,7 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileOpen]);
 
-  const isOverlay = variant === 'overlay';
+  const useOverlayColors = isOverlay && !isScrolled;
 
   const navItems = [
     { label: 'Work', path: '/work' },
@@ -54,18 +65,22 @@ export const Header: React.FC<HeaderProps> = ({
       <header
         className={
           isOverlay
-            ? 'absolute top-0 left-0 right-0 z-30'
-            : 'sticky top-0 z-30 bg-[#F3EAE0]/95 backdrop-blur-sm border-b border-[#D8CCBE]/70'
+            ? `fixed inset-x-0 top-0 z-30 border-b backdrop-blur-sm transition-colors duration-300 ${
+                isScrolled
+                  ? 'border-[#D8CCBE]/70 bg-[#F3EAE0]/95 shadow-sm'
+                  : 'border-transparent bg-transparent'
+              }`
+            : 'sticky top-0 z-30 border-b border-[#D8CCBE]/70 bg-[#F3EAE0]/95 backdrop-blur-sm transition-colors duration-300'
         }
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-8 px-6 py-6 sm:px-10 lg:px-16 lg:py-8">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-8 px-6 py-3 sm:px-10 lg:px-16 lg:py-4">
           <a
             href="#/"
             onClick={(e) => handleLinkClick(e, '/')}
             className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D] rounded-sm"
             aria-label="SAFAE Interior Design Home"
           >
-            <Wordmark variant={isOverlay ? 'light' : 'dark'} size="header" />
+            <Wordmark variant={useOverlayColors ? 'light' : 'dark'} size="header" />
           </a>
 
           <nav
@@ -83,7 +98,7 @@ export const Header: React.FC<HeaderProps> = ({
                   href={`#${item.path}`}
                   onClick={(e) => handleLinkClick(e, item.path)}
                   className={`relative py-1 text-[13px] font-normal tracking-[0.03em] whitespace-nowrap shrink-0 transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D] rounded-sm ${
-                    isOverlay
+                    useOverlayColors
                       ? 'text-white/90 hover:text-white'
                       : 'text-[#171512]/80 hover:text-[#171512]'
                   }`}
@@ -92,7 +107,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {isActive && (
                     <span
                       className={`absolute bottom-0 left-0 right-0 h-px ${
-                        isOverlay ? 'bg-white' : 'bg-[#171512]'
+                        useOverlayColors ? 'bg-white' : 'bg-[#171512]'
                       }`}
                       aria-hidden="true"
                     />
@@ -106,7 +121,7 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => setMobileOpen(true)}
             className={`md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mr-2 rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D] ${
-              isOverlay
+              useOverlayColors
                 ? 'text-white hover:text-white/80'
                 : 'text-[#171512] hover:text-[#625A50]'
             }`}

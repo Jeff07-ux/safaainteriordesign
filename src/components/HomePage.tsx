@@ -24,6 +24,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div className="min-h-screen bg-[#F3EAE0] text-[#171512]">
+      <Header currentPath="/" onNavigate={onNavigate} variant="overlay" />
+
       {/* SECTION 01 — HERO */}
       <section className="relative h-[92vh] min-h-[640px] max-h-[1040px] w-full overflow-hidden bg-[#17120E]">
         <img
@@ -40,8 +42,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           className="absolute inset-0 bg-gradient-to-r from-[#17120E]/55 via-[#17120E]/15 to-transparent"
           aria-hidden="true"
         />
-
-        <Header currentPath="/" onNavigate={onNavigate} variant="overlay" />
 
         <div className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-end px-6 pb-12 sm:px-10 sm:pb-16 lg:px-16 lg:pb-20">
           <div className="flex items-end justify-between gap-8">
