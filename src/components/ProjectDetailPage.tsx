@@ -109,7 +109,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                     alt={img.alt}
                     loading={idx < 3 ? 'eager' : 'lazy'}
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                    className="h-full w-full object-cover"
                   />
                 </div>
               </button>

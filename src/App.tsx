@@ -18,8 +18,8 @@ export default function App() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      setPath(parseHashPath());
       window.scrollTo({ top: 0, behavior: 'auto' });
+      setPath(parseHashPath());
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
@@ -28,6 +28,7 @@ export default function App() {
   const navigate = useCallback((nextPath: string) => {
     const normalized = nextPath.startsWith('/') ? nextPath : `/${nextPath}`;
     if (window.location.hash !== `#${normalized}`) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
       window.location.hash = `#${normalized}`;
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });

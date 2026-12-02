@@ -16,7 +16,6 @@
     font-family: var(--font-sans);
     background-color: #F3EAE0;
     color: #171512;
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
