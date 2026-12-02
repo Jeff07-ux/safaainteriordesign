@@ -61,10 +61,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <a
                   href="#selected-projects"
                   onClick={scrollToSelected}
-                  className="group inline-flex items-center gap-3 rounded-full bg-accent px-5 py-3 text-[13px] sm:text-[14px] font-medium tracking-[0.01em] text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#17120E]"
+                  className="group inline-flex items-center gap-3 text-[13px] sm:text-[14px] font-normal tracking-[0.02em] text-white transition-colors hover:text-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
                 >
                   <span className="whitespace-nowrap">Explore Our Work</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 text-accent transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                 </a>
               </div>
             </div>
