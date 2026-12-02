@@ -50,7 +50,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   </p>
                   <a
                     href={`mailto:${CONTACT_CONTENT.email}`}
-                    className="mt-1.5 inline-block text-[13.5px] font-normal tracking-[0.02em] text-[#171512] hover:text-[#625A50] transition-colors break-all"
+                    className="mt-1.5 inline-block text-[13.5px] font-normal tracking-[0.02em] text-[#171512] hover:text-accent transition-colors break-all"
                   >
                     {CONTACT_CONTENT.email}
                   </a>
@@ -62,7 +62,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   </p>
                   <a
                     href={CONTACT_CONTENT.phoneHref}
-                    className="mt-1.5 inline-block text-[14px] font-normal tracking-[0.03em] text-[#171512] hover:text-[#625A50] transition-colors tabular-nums"
+                    className="mt-1.5 inline-block text-[14px] font-normal tracking-[0.03em] text-[#171512] hover:text-accent transition-colors tabular-nums"
                   >
                     {CONTACT_CONTENT.phone}
                   </a>
@@ -71,7 +71,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
               {submitted ? (
                 <div className="mt-10 rounded-[10px] bg-[#EDE2D5] p-8 sm:p-10 border border-[#D8CCBE]">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#171512] text-[#F3EAE0]">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white">
                     <Check className="h-5 w-5" />
                   </div>
                   <h2 className="mt-5 text-2xl font-light text-[#171512]">
@@ -81,7 +81,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                     Your inquiry has been received. You may also reach us directly at{' '}
                     <a
                       href={`mailto:${CONTACT_CONTENT.email}`}
-                      className="underline text-[#171512]"
+                      className="underline text-accent"
                     >
                       {CONTACT_CONTENT.email}
                     </a>
@@ -98,7 +98,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                       setReferral('');
                       setMessage('');
                     }}
-                    className="mt-6 inline-flex items-center gap-2 text-[13px] font-normal text-[#171512] hover:text-[#625A50] transition-colors"
+                    className="mt-6 inline-flex items-center gap-2 text-[13px] font-normal text-[#171512] hover:text-accent transition-colors"
                   >
                     <span>Send another message</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -122,7 +122,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                           placeholder="First Name"
                           value={firstName}
                           onChange={(e) => setFirstName(e.target.value)}
-                          className="w-full rounded-[6px] border border-[#D8CCBE] bg-[#EDE2D5]/55 px-4 py-3 text-[14px] font-light text-[#171512] placeholder:text-[#625A50]/70 focus:border-[#171512] focus:bg-[#F3EAE0] focus:outline-none transition-colors"
+                          className="w-full rounded-[6px] border border-[#D8CCBE] bg-[#EDE2D5]/55 px-4 py-3 text-[14px] font-light text-[#171512] placeholder:text-[#625A50]/70 focus:border-accent focus:bg-[#F3EAE0] focus:outline-none focus:ring-1 focus:ring-accent/40 transition-colors"
                         />
                       </div>
                       <div>
@@ -136,7 +136,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                           placeholder="Last Name"
                           value={lastName}
                           onChange={(e) => setLastName(e.target.value)}
-                          className="w-full rounded-[6px] border border-[#D8CCBE] bg-[#EDE2D5]/55 px-4 py-3 text-[14px] font-light text-[#171512] placeholder:text-[#625A50]/70 focus:border-[#171512] focus:bg-[#F3EAE0] focus:outline-none transition-colors"
+                          className="w-full rounded-[6px] border border-[#D8CCBE] bg-[#EDE2D5]/55 px-4 py-3 text-[14px] font-light text-[#171512] placeholder:text-[#625A50]/70 focus:border-accent focus:bg-[#F3EAE0] focus:outline-none focus:ring-1 focus:ring-accent/40 transition-colors"
                         />
                       </div>
                     </div>
@@ -156,7 +156,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full rounded-[6px] border border-[#D8CCBE] bg-[#EDE2D5]/55 px-4 py-3 text-[14px] font-light text-[#171512] placeholder:text-[#625A50]/70 focus:border-[#171512] focus:bg-[#F3EAE0] focus:outline-none transition-colors"
+                        className="w-full rounded-[6px] border border-[#D8CCBE] bg-[#EDE2D5]/55 px-4 py-3 text-[14px] font-light text-[#171512] placeholder:text-[#625A50]/70 focus:border-accent focus:bg-[#F3EAE0] focus:outline-none focus:ring-1 focus:ring-accent/40 transition-colors"
                       />
                     </div>
 
@@ -172,7 +172,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full rounded-[6px] border border-[#D8CCBE] bg-[#EDE2D5]/55 px-4 py-3 text-[14px] font-light text-[#171512] placeholder:text-[#625A50]/70 focus:border-[#171512] focus:bg-[#F3EAE0] focus:outline-none transition-colors"
+                        className="w-full rounded-[6px] border border-[#D8CCBE] bg-[#EDE2D5]/55 px-4 py-3 text-[14px] font-light text-[#171512] placeholder:text-[#625A50]/70 focus:border-accent focus:bg-[#F3EAE0] focus:outline-none focus:ring-1 focus:ring-accent/40 transition-colors"
                       />
                     </div>
                   </div>
@@ -188,7 +188,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                       id="referral"
                       value={referral}
                       onChange={(e) => setReferral(e.target.value)}
-                      className="w-full rounded-[6px] border border-[#D8CCBE] bg-[#EDE2D5]/55 px-4 py-3 text-[14px] font-light text-[#171512] focus:border-[#171512] focus:bg-[#F3EAE0] focus:outline-none transition-colors"
+                      className="w-full rounded-[6px] border border-[#D8CCBE] bg-[#EDE2D5]/55 px-4 py-3 text-[14px] font-light text-[#171512] focus:border-accent focus:bg-[#F3EAE0] focus:outline-none focus:ring-1 focus:ring-accent/40 transition-colors"
                     >
                       <option value="">Select an option</option>
                       {CONTACT_CONTENT.referralOptions.map((opt) => (
@@ -212,7 +212,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                       rows={5}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full rounded-[6px] border border-[#D8CCBE] bg-[#EDE2D5]/55 px-4 py-3 text-[14px] font-light text-[#171512] placeholder:text-[#625A50]/70 focus:border-[#171512] focus:bg-[#F3EAE0] focus:outline-none transition-colors resize-y"
+                      className="w-full rounded-[6px] border border-[#D8CCBE] bg-[#EDE2D5]/55 px-4 py-3 text-[14px] font-light text-[#171512] placeholder:text-[#625A50]/70 focus:border-accent focus:bg-[#F3EAE0] focus:outline-none focus:ring-1 focus:ring-accent/40 transition-colors resize-y"
                     />
                   </div>
 
@@ -225,7 +225,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-3 rounded-full bg-[#171512] px-8 py-3 text-[13px] font-normal tracking-[0.03em] text-[#F3EAE0] hover:bg-[#2F2A24] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
+                      className="inline-flex items-center gap-3 rounded-full bg-accent px-8 py-3 text-[13px] font-normal tracking-[0.03em] text-white hover:bg-accent/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <span>Submit</span>
                       <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -237,7 +237,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                         e.preventDefault();
                         onNavigate('/about');
                       }}
-                      className="inline-flex items-center gap-2 text-[13px] font-normal text-[#625A50] hover:text-[#171512] transition-colors"
+                      className="inline-flex items-center gap-2 text-[13px] font-normal text-[#625A50] hover:text-accent transition-colors"
                     >
                       <ArrowLeft className="h-3.5 w-3.5 stroke-[1.5]" />
                       <span>About</span>

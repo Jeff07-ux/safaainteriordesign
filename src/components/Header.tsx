@@ -77,7 +77,7 @@ export const Header: React.FC<HeaderProps> = ({
           <a
             href="#/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D] rounded-sm"
+            className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
             aria-label="SAFAE Interior Design Home"
           >
             <Wordmark variant={useOverlayColors ? 'light' : 'dark'} size="header" />
@@ -97,17 +97,17 @@ export const Header: React.FC<HeaderProps> = ({
                   key={item.path}
                   href={`#${item.path}`}
                   onClick={(e) => handleLinkClick(e, item.path)}
-                  className={`relative py-1 text-[13px] font-normal tracking-[0.03em] whitespace-nowrap shrink-0 transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D] rounded-sm ${
+                  className={`relative py-1 text-[13px] font-normal tracking-[0.03em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm ${
                     useOverlayColors
                       ? 'text-white/90 hover:text-white'
-                      : 'text-[#171512]/80 hover:text-[#171512]'
+                      : 'text-[#171512]/80 hover:text-accent'
                   }`}
                 >
                   {item.label}
                   {isActive && (
                     <span
                       className={`absolute bottom-0 left-0 right-0 h-px ${
-                        useOverlayColors ? 'bg-white' : 'bg-[#171512]'
+                        useOverlayColors ? 'bg-white' : 'bg-accent'
                       }`}
                       aria-hidden="true"
                     />
@@ -120,10 +120,10 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className={`md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mr-2 rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D] ${
+            className={`md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mr-2 rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               useOverlayColors
                 ? 'text-white hover:text-white/80'
-                : 'text-[#171512] hover:text-[#625A50]'
+                : 'text-[#171512] hover:text-accent'
             }`}
             aria-label="Open navigation menu"
             aria-expanded={mobileOpen}
@@ -152,7 +152,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mr-2 text-[#F3EAE0] hover:text-[#B69A7D] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
+              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] -mr-2 text-[#F3EAE0] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               aria-label="Close navigation menu"
             >
               <X className="h-6 w-6 stroke-[1.5]" />
@@ -168,7 +168,7 @@ export const Header: React.FC<HeaderProps> = ({
                 key={item.path}
                 href={`#${item.path}`}
                 onClick={(e) => handleLinkClick(e, item.path)}
-                className="text-3xl font-light tracking-[-0.01em] text-[#F3EAE0] hover:text-[#B69A7D] transition-colors py-1"
+                className="text-3xl font-light tracking-[-0.01em] text-[#F3EAE0] hover:text-white transition-colors py-1"
               >
                 {item.label}
               </a>

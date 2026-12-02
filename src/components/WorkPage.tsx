@@ -55,10 +55,10 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setFilter(cat)}
-                    className={`px-4 py-2 text-[12.5px] font-normal tracking-[0.02em] rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D] ${
+                    className={`px-4 py-2 text-[12.5px] font-normal tracking-[0.02em] rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                       active
-                        ? 'bg-[#171512] text-[#F3EAE0]'
-                        : 'bg-[#EDE2D5] text-[#625A50] hover:text-[#171512] hover:bg-[#E4D6C5]'
+                        ? 'bg-accent text-white'
+                        : 'bg-[#EDE2D5] text-[#625A50] hover:text-accent hover:bg-[#E4D6C5]'
                     }`}
                   >
                     {cat}
@@ -78,7 +78,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                   e.preventDefault();
                   onNavigate(`/work/${project.slug}`);
                 }}
-                className="group relative block aspect-[1/0.88] w-full overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
+                className="group relative block aspect-[1/0.88] w-full overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <img
                   src={project.workThumbnail}
@@ -103,7 +103,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
                   </div>
 
                   <span
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[#171512] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   >
                     <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.75]" />
@@ -124,7 +124,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate }) => {
               e.preventDefault();
               onNavigate('/about');
             }}
-            className="group inline-flex items-center gap-3 text-[13px] font-normal text-[#171512] hover:text-[#625A50] transition-colors"
+            className="group inline-flex items-center gap-3 text-[13px] font-normal text-[#171512] hover:text-accent transition-colors"
           >
             <span>About the Studio</span>
             <ArrowRight className="h-3.5 w-3.5 stroke-[1.5] transition-transform duration-300 group-hover:translate-x-1" />

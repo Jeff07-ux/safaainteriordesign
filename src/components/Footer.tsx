@@ -80,7 +80,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <a
               href="#/"
               onClick={(e) => handleNav(e, '/')}
-              className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D] rounded-sm"
+              className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
               aria-label="SAFAE Interior Design Home"
             >
               <Wordmark variant="light" size="footer" />

@@ -52,7 +52,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                     e.preventDefault();
                     onNavigate('/work');
                   }}
-                  className="group inline-flex items-center gap-3 text-[13px] font-normal text-[#625A50] hover:text-[#171512] transition-colors"
+                  className="group inline-flex items-center gap-3 text-[13px] font-normal text-[#625A50] hover:text-accent transition-colors"
                 >
                   <ArrowLeft className="h-3.5 w-3.5 stroke-[1.5] transition-transform duration-300 group-hover:-translate-x-1" />
                   <span>Explore Our Work</span>
@@ -64,7 +64,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                     e.preventDefault();
                     onNavigate('/contact');
                   }}
-                  className="group inline-flex items-center gap-3 rounded-full border border-[#171512] px-6 py-2.5 text-[13px] font-normal text-[#171512] hover:bg-[#171512] hover:text-[#F3EAE0] transition-colors"
+                  className="group inline-flex items-center gap-3 rounded-full border border-accent px-6 py-2.5 text-[13px] font-normal text-accent hover:bg-accent hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <span>Let’s Work Together</span>
                   <ArrowRight className="h-3.5 w-3.5 stroke-[1.5] transition-transform duration-300 group-hover:translate-x-1" />

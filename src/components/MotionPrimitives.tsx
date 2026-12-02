@@ -51,7 +51,7 @@ export const SectionLabel: React.FC<SectionLabelProps> = ({ label, light = false
         {label}
       </span>
       <span
-        className={`h-px w-8 ${light ? 'bg-[#B69A7D]/50' : 'bg-[#B69A7D]/60'}`}
+        className={`h-px w-8 ${light ? 'bg-white/50' : 'bg-accent/60'}`}
         aria-hidden="true"
       />
     </div>

@@ -64,7 +64,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               e.preventDefault();
               onNavigate('/work');
             }}
-            className="inline-flex items-center gap-2 text-[13px] font-normal text-[#625A50] hover:text-[#171512] transition-colors"
+            className="inline-flex items-center gap-2 text-[13px] font-normal text-[#625A50] hover:text-accent transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5 stroke-[1.5]" />
             <span>Back to Work</span>
@@ -94,7 +94,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               <button
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
-                className="group block w-full cursor-zoom-in overflow-hidden rounded-[10px] bg-[#EDE2D5] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
+                className="group block w-full cursor-zoom-in overflow-hidden rounded-[10px] bg-[#EDE2D5] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 aria-label={`View larger image ${idx + 1} of ${project.title}`}
               >
                 <div

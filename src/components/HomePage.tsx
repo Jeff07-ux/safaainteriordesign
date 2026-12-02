@@ -61,7 +61,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <a
                   href="#selected-projects"
                   onClick={scrollToSelected}
-                  className="group inline-flex items-center gap-4 text-[13px] sm:text-[14px] font-normal tracking-[0.02em] text-white/95 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D] rounded-sm"
+                  className="group inline-flex items-center gap-4 text-[13px] sm:text-[14px] font-normal tracking-[0.02em] text-white/95 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
                 >
                   <span className="whitespace-nowrap">Explore Our Work</span>
                   <span className="relative flex items-center" aria-hidden="true">
@@ -77,7 +77,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               href="#selected-projects"
               onClick={scrollToSelected}
               aria-label="Scroll to selected projects"
-              className="hidden sm:inline-flex h-11 w-7 shrink-0 items-center justify-center rounded-full border border-white/55 text-white/85 hover:border-white hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
+              className="hidden sm:inline-flex h-11 w-7 shrink-0 items-center justify-center rounded-full border border-white/55 text-white/85 hover:border-white hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <ArrowDown className="h-3.5 w-3.5 stroke-[1.5]" />
             </a>
@@ -101,7 +101,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     e.preventDefault();
                     onNavigate(`/work/${featuredProject.slug}`);
                   }}
-                  className="group block overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
+                  className="group block overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <div className="aspect-[16/10.5] w-full overflow-hidden">
                     <img
@@ -132,7 +132,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       e.preventDefault();
                       onNavigate(`/work/${featuredProject.slug}`);
                     }}
-                    className="group inline-flex items-center gap-3 text-[13px] font-normal tracking-[0.02em] text-[#171512] hover:text-[#625A50] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D] rounded-sm"
+                    className="group inline-flex items-center gap-3 text-[13px] font-normal tracking-[0.02em] text-[#171512] hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
                   >
                     <span className="whitespace-nowrap">View Project</span>
                     <ArrowRight className="h-3.5 w-3.5 stroke-[1.5] transition-transform duration-300 group-hover:translate-x-1" />
@@ -149,7 +149,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   e.preventDefault();
                   onNavigate(`/work/${featuredProject.slug}`);
                 }}
-                className="group block overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
+                className="group block overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden">
                   <img
@@ -167,7 +167,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   e.preventDefault();
                   onNavigate(`/work/${featuredProject.slug}`);
                 }}
-                className="group block overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
+                className="group block overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden">
                   <img
@@ -212,7 +212,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     e.preventDefault();
                     onNavigate(`/work/${project.slug}`);
                   }}
-                  className="group relative block aspect-[1/0.92] w-full overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
+                  className="group relative block aspect-[1/0.92] w-full overflow-hidden rounded-[10px] bg-[#EDE2D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <img
                     src={project.thumbnail}
@@ -232,7 +232,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     </h3>
 
                     <span
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[#171512] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       aria-hidden="true"
                     >
                       <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.75]" />
@@ -254,7 +254,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 e.preventDefault();
                 onNavigate('/work');
               }}
-              className="group inline-flex items-center gap-3 text-[13px] font-normal tracking-[0.02em] text-[#171512] hover:text-[#625A50] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D] rounded-sm"
+              className="group inline-flex items-center gap-3 text-[13px] font-normal tracking-[0.02em] text-[#171512] hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
             >
               <span className="whitespace-nowrap">View All {PROJECTS.length} Projects</span>
               <ArrowRight className="h-3.5 w-3.5 stroke-[1.5] transition-transform duration-300 group-hover:translate-x-1" />
@@ -309,7 +309,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     e.preventDefault();
                     onNavigate('/contact');
                   }}
-                  className="group inline-flex items-center gap-3 rounded-full border border-white/40 px-6 py-2.5 text-[13px] font-normal tracking-[0.02em] text-white hover:bg-white hover:text-[#17120E] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B69A7D]"
+                  className="group inline-flex items-center gap-3 rounded-full bg-accent px-6 py-2.5 text-[13px] font-normal tracking-[0.02em] text-white hover:bg-accent/90 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <span className="whitespace-nowrap">Get in Touch</span>
                   <ArrowRight className="h-3.5 w-3.5 stroke-[1.5] transition-transform duration-300 group-hover:translate-x-1" />
